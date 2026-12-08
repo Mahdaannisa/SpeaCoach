@@ -23,7 +23,7 @@ from auth import router as auth_router
 from history import router as history_router
 
 ROOT = Path(__file__).resolve().parent
-MODEL_DIR = ROOT / ".cache" / "mediapipe"
+MODEL_DIR = Path("/tmp/mediapipe")
 MAX_FRAME_BYTES = 1_500_000
 MAX_FRAME_PIXELS = 1_500_000
 MAX_FRAME_SIDE = 960
