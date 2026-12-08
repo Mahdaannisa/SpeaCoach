@@ -1,0 +1,19 @@
+
+# Python virtual environment
+.venv/
+
+# Cache dan temporary files
+.cache/
+__pycache__/
+*.pyc
+
+# Environment dan secret
+.env
+.env.*
+!.env.example
+
+# Database lokal
+speacoach.db
+
+# Data sesi lokal
+publicspeak-sessions.json
