@@ -1,0 +1,42 @@
+
+FROM python:3.11-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install library sistem untuk MediaPipe
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    libgles2 \
+    libegl1 \
+    libgl1 \
+    libglib2.0-0 \
+    libstdc++6 \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install dependensi Python
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Salin seluruh source code SpeaCoach
+COPY . .
+
+# Unduh model sebelum deployment
+RUN mkdir -p /app/.cache/mediapipe && \
+    curl -fL --retry 3 \
+    "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" \
+    -o /app/.cache/mediapipe/face.task && \
+    curl -fL --retry 3 \
+    "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task" \
+    -o /app/.cache/mediapipe/pose.task && \
+    curl -fL --retry 3 \
+    "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" \
+    -o /app/.cache/mediapipe/hands.task
+
+EXPOSE 80
+
+CMD ["sh", "-c", "uvicorn server:app --host 0.0.0.0 --port ${PORT:-80}"]
