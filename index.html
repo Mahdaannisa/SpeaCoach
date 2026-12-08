@@ -1,34 +1,100 @@
 <!doctype html>
 <html lang="id">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#faf6ec" />
-<meta name="description" content="SpeaCoach: asisten latihan presentasi berbasis analisis ekspresi wajah dan gestur." />
-<title>SpeaCoach — Kamera on. Grogi? Gas!</title>
-<link rel="stylesheet" href="./styles.css?v=7" />
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  />
+
+  <meta
+    name="theme-color"
+    content="#faf6ec"
+  />
+
+  <meta
+    name="description"
+    content="SpeaCoach: asisten latihan presentasi berbasis analisis ekspresi wajah dan gestur."
+  />
+
+  <title>SpeaCoach — Kamera on. Grogi? Gas!</title>
+
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
+
 <body class="landing-mode">
-<div id="splash" aria-hidden="false"><div class="logo xl">SC</div><strong>SpeaCoach</strong><small>Latih presentasimu dengan percaya diri</small></div>
+
+<div id="splash" aria-hidden="false">
+  <div class="logo xl">SC</div>
+  <strong>SpeaCoach</strong>
+  <small>Latih presentasimu dengan percaya diri</small>
+</div>
+
 <div class="app-shell">
+
 <header class="topbar" id="topbar">
-  <a class="brand" data-page="beranda" href="#" aria-label="SpeaCoach, beranda"><span class="logo">SC</span><span class="brand-name">speacoach<small>COACH</small></span></a>
+
+  <a
+    class="brand"
+    data-page="beranda"
+    href="#"
+    aria-label="SpeaCoach, beranda"
+  >
+    <span class="logo">SC</span>
+
+    <span class="brand-name">
+      speacoach
+      <small>COACH</small>
+    </span>
+  </a>
+
   <nav class="top-nav" aria-label="Navigasi utama">
     <button class="nav-item" data-page="beranda">Beranda</button>
     <button class="nav-item" data-page="latihan">Latihan baru</button>
     <button class="nav-item" data-page="laporan">Laporan</button>
     <button class="nav-item" data-page="profil">Profil</button>
   </nav>
+
   <ol class="stepper" id="stepper" aria-label="Langkah">
-    <li data-step="1"><i>1</i>Persiapan</li><li class="line"></li><li data-step="2"><i>2</i>Latihan</li><li class="line"></li><li data-step="3"><i>3</i>Hasil</li>
+    <li data-step="1"><i>1</i>Persiapan</li>
+    <li class="line"></li>
+    <li data-step="2"><i>2</i>Latihan</li>
+    <li class="line"></li>
+    <li data-step="3"><i>3</i>Hasil</li>
   </ol>
-  <button class="icon-btn" id="menu-open" aria-label="Buka menu" aria-expanded="false">☰</button>
+
+  <button
+    class="icon-btn"
+    id="menu-open"
+    aria-label="Buka menu"
+    aria-expanded="false"
+  >
+    ☰
+  </button>
+
 </header>
+
 <span id="page-label" class="hidden">Beranda</span>
 
-<div class="menu" id="menu" role="dialog" aria-label="Menu" hidden>
-  <button class="icon-btn menu-close" id="menu-close" aria-label="Tutup menu">✕</button>
+<div
+  class="menu"
+  id="menu"
+  role="dialog"
+  aria-label="Menu"
+  hidden
+>
+  <button
+    class="icon-btn menu-close"
+    id="menu-close"
+    aria-label="Tutup menu"
+  >
+    ✕
+  </button>
+
   <p class="menu-user" id="menu-user"></p>
+
   <nav class="nav-list">
     <button class="nav-item" data-page="beranda">Beranda</button>
     <button class="nav-item" data-page="latihan">Latihan baru</button>
@@ -37,229 +103,1227 @@
     <button class="nav-item" data-page="panduan">Panduan &amp; Privasi</button>
     <button class="nav-item" id="logout-btn">Keluar</button>
   </nav>
-  <button class="backend-indicator" id="backend-indicator" type="button" aria-live="polite"><span class="backend-dot"></span><span id="backend-label">Memeriksa analisis lokal…</span></button>
+
+  <button
+    class="backend-indicator"
+    id="backend-indicator"
+    type="button"
+    aria-live="polite"
+  >
+    <span class="backend-dot"></span>
+    <span id="backend-label">Memeriksa analisis lokal…</span>
+  </button>
+
 </div>
 
 <main class="main-content">
+
 <!-- ONBOARDING -->
-<section class="page center-page" id="page-onboard" aria-labelledby="ob-title">
+
+<section
+  class="page center-page"
+  id="page-onboard"
+  aria-labelledby="ob-title"
+>
+
   <div class="ob-top">
     <span class="ob-count" id="ob-count">1 / 4</span>
     <button class="link" id="ob-skip" type="button">Lewati</button>
   </div>
+
   <div class="ob-art" id="ob-art" aria-hidden="true">🎥</div>
-  <h1 id="ob-title" tabindex="-1">Kamera jadi pelatihmu</h1>
+
+  <h1 id="ob-title" tabindex="-1">
+    Kamera jadi pelatihmu
+  </h1>
+
   <p class="muted" id="ob-copy" aria-live="polite"></p>
+
   <div class="dots" id="ob-dots" aria-hidden="true"></div>
+
   <div class="two-btn">
-    <button class="button button-outline" id="ob-back" type="button">Kembali</button>
-    <button class="button button-primary" id="ob-next" type="button">Lanjut</button>
+    <button
+      class="button button-outline"
+      id="ob-back"
+      type="button"
+    >
+      Kembali
+    </button>
+
+    <button
+      class="button button-primary"
+      id="ob-next"
+      type="button"
+    >
+      Lanjut
+    </button>
   </div>
+
 </section>
 
 <!-- LOGIN -->
-<section class="page auth-page" id="page-login" aria-labelledby="login-title">
+
+<section
+  class="page auth-page"
+  id="page-login"
+  aria-labelledby="login-title"
+>
+
   <span class="logo lg">SC</span>
-  <h1 id="login-title" tabindex="-1">Selamat datang kembali</h1>
-  <p class="muted">Masuk untuk menyimpan riwayat latihanmu.</p>
+
+  <h1 id="login-title" tabindex="-1">
+    Selamat datang kembali
+  </h1>
+
+  <p class="muted">
+    Masuk untuk menyimpan riwayat latihanmu.
+  </p>
+
   <form id="login-form" novalidate>
-    <label class="field-label" for="login-email">Email</label>
-    <input id="login-email" type="email" autocomplete="email" required />
-    <label class="field-label" for="login-pass">Kata sandi</label>
-    <input id="login-pass" type="password" autocomplete="current-password" required />
-    <div class="validation-message hidden" id="login-error" role="alert"></div>
-    <button class="button button-primary full" type="submit">Masuk</button>
+
+    <label class="field-label" for="login-email">
+      Email
+    </label>
+
+    <input
+      id="login-email"
+      type="email"
+      autocomplete="email"
+      required
+    />
+
+    <label class="field-label" for="login-pass">
+      Kata sandi
+    </label>
+
+    <input
+      id="login-pass"
+      type="password"
+      autocomplete="current-password"
+      required
+    />
+
+    <div
+      class="validation-message hidden"
+      id="login-error"
+      role="alert"
+    ></div>
+
+    <button
+      class="button button-primary full"
+      type="submit"
+    >
+      Masuk
+    </button>
+
   </form>
-  <p class="center">Belum punya akun? <button class="link" data-page="daftar" type="button">Daftar</button></p>
+
+  <p class="center">
+    Belum punya akun?
+    <button
+      class="link"
+      data-page="daftar"
+      type="button"
+    >
+      Daftar
+    </button>
+  </p>
+
 </section>
 
 <!-- REGISTER -->
-<section class="page auth-page" id="page-daftar" aria-labelledby="reg-title">
+
+<section
+  class="page auth-page"
+  id="page-daftar"
+  aria-labelledby="reg-title"
+>
+
   <span class="logo lg">SC</span>
+
   <h1 id="reg-title" tabindex="-1">Buat akun</h1>
-  <p class="muted">Gratis. Video latihanmu tidak pernah diunggah ke server.</p>
+
+  <p class="muted">
+    Gratis. Video latihanmu tidak pernah diunggah ke server.
+  </p>
+
   <form id="register-form" novalidate>
-    <label class="field-label" for="reg-name">Nama</label>
-    <input id="reg-name" type="text" autocomplete="name" maxlength="60" required />
-    <label class="field-label" for="reg-email">Email</label>
-    <input id="reg-email" type="email" autocomplete="email" required />
-    <label class="field-label" for="reg-pass">Kata sandi (min. 6 karakter)</label>
-    <input id="reg-pass" type="password" autocomplete="new-password" minlength="6" required />
-    <div class="validation-message hidden" id="reg-error" role="alert"></div>
-    <button class="button button-primary full" type="submit">Daftar</button>
+
+    <label class="field-label" for="reg-name">
+      Nama
+    </label>
+
+    <input
+      id="reg-name"
+      type="text"
+      autocomplete="name"
+      maxlength="60"
+      required
+    />
+
+    <label class="field-label" for="reg-email">
+      Email
+    </label>
+
+    <input
+      id="reg-email"
+      type="email"
+      autocomplete="email"
+      required
+    />
+
+    <label class="field-label" for="reg-pass">
+      Kata sandi (min. 6 karakter)
+    </label>
+
+    <input
+      id="reg-pass"
+      type="password"
+      autocomplete="new-password"
+      minlength="6"
+      required
+    />
+
+    <div
+      class="validation-message hidden"
+      id="reg-error"
+      role="alert"
+    ></div>
+
+    <button
+      class="button button-primary full"
+      type="submit"
+    >
+      Daftar
+    </button>
+
   </form>
-  <p class="center">Sudah punya akun? <button class="link" data-page="login" type="button">Masuk</button></p>
+
+  <p class="center">
+    Sudah punya akun?
+    <button
+      class="link"
+      data-page="login"
+      type="button"
+    >
+      Masuk
+    </button>
+  </p>
+
 </section>
 
 <!-- BERANDA -->
-<section class="page home-page" id="page-beranda" aria-labelledby="welcome-title">
+
+<section
+  class="page home-page"
+  id="page-beranda"
+  aria-labelledby="welcome-title"
+>
+
   <p class="muted home-greeting" id="greeting"></p>
-  <h1 id="welcome-title" class="hero" tabindex="-1">KAMERA ON.<br /><span>GROGI? GAS!</span></h1>
-  <p class="muted home-desc">Latihan presentasi dengan umpan balik visual: kontak mata, ekspresi, postur, dan gestur.</p>
-  <div class="hero-art"><img src="./assets/hero-stage.svg" alt="Ilustrasi latihan presentasi di depan kamera" /><span class="chip c1">👋 BIG GESTURES</span><span class="chip c2">◉ EYE CONTACT</span></div>
-  <button class="button button-primary full landing-cta" data-page="latihan" type="button">Mulai Latihan <span aria-hidden="true">→</span></button>
-  <div class="feat-row"><div><b>🎯</b>Analisis Akurat</div><div><b>⚡</b>Feedback Langsung</div><div><b>🔁</b>Latihan Kapan Saja</div></div>
+
+  <h1 class="hero" id="welcome-title" tabindex="-1">
+    KAMERA ON.<br />
+    <span>GROGI? GAS!</span>
+  </h1>
+
+  <p class="muted home-desc">
+    Latihan presentasi dengan umpan balik visual:
+    kontak mata, ekspresi, postur, dan gestur.
+  </p>
+
+  <div class="hero-art">
+    <img
+      src="./assets/hero-stage.svg"
+      alt="Ilustrasi latihan presentasi di depan kamera"
+    />
+
+    <span class="chip c1">👋 BIG GESTURES</span>
+    <span class="chip c2">◉ EYE CONTACT</span>
+  </div>
+
+  <button
+    class="button button-primary full landing-cta"
+    data-page="latihan"
+    type="button"
+  >
+    Mulai Latihan <span aria-hidden="true">→</span>
+  </button>
+
+  <div class="feat-row">
+    <div><b>🎯</b>Analisis Akurat</div>
+    <div><b>⚡</b>Feedback Langsung</div>
+    <div><b>🔁</b>Latihan Kapan Saja</div>
+  </div>
+
 </section>
 
 <!-- PROFIL -->
-<section class="page" id="page-profil" aria-labelledby="profile-title">
+
+<section
+  class="page"
+  id="page-profil"
+  aria-labelledby="profile-title"
+>
+
   <h1 id="profile-title" tabindex="-1">Profil</h1>
+
   <div class="profile-head">
-    <div class="avatar" id="profile-avatar" aria-hidden="true">?</div>
-    <div><strong id="profile-name">—</strong><span id="profile-email">—</span></div>
+
+    <div
+      class="avatar"
+      id="profile-avatar"
+      aria-hidden="true"
+    >
+      ?
+    </div>
+
+    <div>
+      <strong id="profile-name">—</strong>
+      <span id="profile-email">—</span>
+    </div>
+
   </div>
+
   <div class="stat-row">
-    <div><b id="pf-sessions">0</b><span>Sesi latihan</span></div>
-    <div><b id="pf-avg">—</b><span>Rata-rata skor</span></div>
-    <div><b id="pf-minutes">0</b><span>Menit berlatih</span></div>
+    <div>
+      <b id="pf-sessions">0</b>
+      <span>Sesi latihan</span>
+    </div>
+
+    <div>
+      <b id="pf-avg">—</b>
+      <span>Rata-rata skor</span>
+    </div>
+
+    <div>
+      <b id="pf-minutes">0</b>
+      <span>Menit berlatih</span>
+    </div>
   </div>
+
   <h2>Riwayat terbaru</h2>
+
   <ul class="history" id="pf-history"></ul>
+
   <form id="profile-form" novalidate>
-    <label class="field-label" for="pf-name-input">Ubah nama</label>
-    <input id="pf-name-input" type="text" autocomplete="name" maxlength="60" required />
-    <div class="validation-message hidden" id="pf-error" role="alert"></div>
-    <button class="button button-dark full" type="submit">Simpan nama</button>
+
+    <label class="field-label" for="pf-name-input">
+      Ubah nama
+    </label>
+
+    <input
+      id="pf-name-input"
+      type="text"
+      autocomplete="name"
+      maxlength="60"
+      required
+    />
+
+    <div
+      class="validation-message hidden"
+      id="pf-error"
+      role="alert"
+    ></div>
+
+    <button
+      class="button button-dark full"
+      type="submit"
+    >
+      Simpan nama
+    </button>
+
   </form>
+
   <div class="danger-zone">
-    <button class="button button-outline full" id="clear-history" type="button">Hapus riwayat latihan</button>
-    <button class="button button-primary full" id="profile-logout" type="button">Keluar</button>
+
+    <button
+      class="button button-outline full"
+      id="clear-history"
+      type="button"
+    >
+      Hapus riwayat latihan
+    </button>
+
+    <button
+      class="button button-primary full"
+      id="profile-logout"
+      type="button"
+    >
+      Keluar
+    </button>
+
   </div>
+
 </section>
 
 <!-- PANDUAN -->
-<section class="page" id="page-panduan" aria-labelledby="guide-title">
-  <h1 id="guide-title" tabindex="-1">Panduan &amp; Privasi</h1>
-  <div class="tabs" role="tablist"><button class="active" data-tab="cara" role="tab">Cara Menggunakan</button><button data-tab="arti" role="tab">Arti Indikator</button><button data-tab="privasi" role="tab">Privasi</button></div>
+
+<section
+  class="page"
+  id="page-panduan"
+  aria-labelledby="guide-title"
+>
+
+  <h1 id="guide-title" tabindex="-1">
+    Panduan &amp; Privasi
+  </h1>
+
+  <div class="tabs" role="tablist">
+    <button class="active" data-tab="cara" role="tab">
+      Cara Menggunakan
+    </button>
+
+    <button data-tab="arti" role="tab">
+      Arti Indikator
+    </button>
+
+    <button data-tab="privasi" role="tab">
+      Privasi
+    </button>
+  </div>
+
   <div class="tab-body active" id="tab-cara">
-    <div class="num"><i style="background:#b9f0e2">1</i><div><b>Siapkan perangkat</b><p>Gunakan laptop/HP dengan kamera yang berfungsi baik.</p></div></div>
-    <div class="num"><i style="background:#bcd8fb">2</i><div><b>Atur posisi dan pencahayaan</b><p>Wajah terlihat jelas, pencahayaan cukup, latar rapi.</p></div></div>
-    <div class="num"><i style="background:#f8b5d3">3</i><div><b>Lakukan latihan</b><p>Presentasikan materi seperti di depan audiens.</p></div></div>
-    <div class="num"><i style="background:#a8ecc4">4</i><div><b>Lihat hasil evaluasi</b><p>Dapatkan skor, grafik, dan saran perbaikan.</p></div></div>
-    <div class="note blue"><b>Keterbatasan Analisis</b><p>Hasil dipengaruhi pencahayaan, sudut kamera, dan kualitas video. Aplikasi ini tidak menilai isi materi.</p></div>
-    <div class="note yellow"><b>Privasi Data</b><p>Video diproses secara lokal dan tidak diunggah. Video baru direkam kalau kamu mengaktifkan opsi rekam, dan hanya tersimpan di perangkatmu.</p></div>
+
+    <div class="num">
+      <i style="background:#b9f0e2">1</i>
+      <div>
+        <b>Siapkan perangkat</b>
+        <p>Gunakan laptop/HP dengan kamera yang berfungsi baik.</p>
+      </div>
+    </div>
+
+    <div class="num">
+      <i style="background:#bcd8fb">2</i>
+      <div>
+        <b>Atur posisi dan pencahayaan</b>
+        <p>Wajah terlihat jelas, pencahayaan cukup, latar rapi.</p>
+      </div>
+    </div>
+
+    <div class="num">
+      <i style="background:#f8b5d3">3</i>
+      <div>
+        <b>Lakukan latihan</b>
+        <p>Presentasikan materi seperti di depan audiens.</p>
+      </div>
+    </div>
+
+    <div class="num">
+      <i style="background:#a8ecc4">4</i>
+      <div>
+        <b>Lihat hasil evaluasi</b>
+        <p>Dapatkan skor, grafik, dan saran perbaikan.</p>
+      </div>
+    </div>
+
+    <div class="note blue">
+      <b>Keterbatasan Analisis</b>
+      <p>
+        Hasil dipengaruhi pencahayaan, sudut kamera,
+        dan kualitas video. Aplikasi ini tidak menilai isi materi.
+      </p>
+    </div>
+
+    <div class="note yellow">
+      <b>Privasi Data</b>
+      <p>
+        Video diproses secara lokal dan tidak diunggah.
+        Video baru direkam kalau kamu mengaktifkan opsi rekam,
+        dan hanya tersimpan di perangkatmu.
+      </p>
+    </div>
+
   </div>
+
   <div class="tab-body" id="tab-arti">
-    <button class="card-row" type="button" data-feature="gaze"><b>◉ Kontak mata</b><span>Perkiraan arah pandangan ke kamera.</span></button>
-    <button class="card-row" type="button" data-feature="expression"><b>☺ Ekspresi wajah</b><span>Indikator senyum dari ekspresi wajah.</span></button>
-    <button class="card-row" type="button" data-feature="posture"><b>↟ Postur tubuh</b><span>Keseimbangan bahu dan posisi tubuh.</span></button>
-    <button class="card-row" type="button" data-feature="gesture"><b>✳ Gestur tangan</b><span>Gerakan tangan yang terdeteksi kamera.</span></button>
+
+    <button
+      class="card-row"
+      type="button"
+      data-feature="gaze"
+    >
+      <b>◉ Kontak mata</b>
+      <span>Perkiraan arah pandangan ke kamera.</span>
+    </button>
+
+    <button
+      class="card-row"
+      type="button"
+      data-feature="expression"
+    >
+      <b>☺ Ekspresi wajah</b>
+      <span>Indikator senyum dari ekspresi wajah.</span>
+    </button>
+
+    <button
+      class="card-row"
+      type="button"
+      data-feature="posture"
+    >
+      <b>↟ Postur tubuh</b>
+      <span>Keseimbangan bahu dan posisi tubuh.</span>
+    </button>
+
+    <button
+      class="card-row"
+      type="button"
+      data-feature="gesture"
+    >
+      <b>✳ Gestur tangan</b>
+      <span>Gerakan tangan yang terdeteksi kamera.</span>
+    </button>
+
   </div>
+
   <div class="tab-body" id="tab-privasi">
-    <div class="note yellow"><b>Video tidak diunggah</b><p>Frame kamera dianalisis oleh server lokal lalu langsung dibuang. Rekaman video (jika kamu aktifkan) hanya ada di browsermu sampai kamu mengunduhnya.</p></div>
-    <div class="note blue"><b>Akun</b><p>Kata sandi disimpan dalam bentuk hash. Riwayat skor tersimpan di browser untuk akunmu.</p></div>
+
+    <div class="note yellow">
+      <b>Video tidak diunggah</b>
+      <p>
+        Frame kamera dianalisis oleh server lokal lalu langsung dibuang.
+        Rekaman video (jika kamu aktifkan) hanya ada di browsermu
+        sampai kamu mengunduhnya.
+      </p>
+    </div>
+
+    <div class="note blue">
+      <b>Akun</b>
+      <p>
+        Kata sandi disimpan dalam bentuk hash.
+        Riwayat skor tersimpan di browser untuk akunmu.
+      </p>
+    </div>
+
   </div>
+
 </section>
 
 <!-- PERSIAPAN -->
-<section class="page" id="page-latihan" aria-labelledby="practice-title">
-  <h1 id="practice-title" tabindex="-1">Siapkan Presentasimu</h1>
+
+<section
+  class="page"
+  id="page-latihan"
+  aria-labelledby="practice-title"
+>
+
+  <h1 id="practice-title" tabindex="-1">
+    Siapkan Presentasimu
+  </h1>
+
   <form id="setup-form" class="setup-panel">
-    <label class="field-label" for="topic">Judul / Topik <span class="req">*</span></label>
-    <input id="topic" name="topic" maxlength="80" placeholder="Contoh: Dampak Teknologi AI bagi Generasi Z" aria-describedby="topic-error" aria-invalid="false" />
-    <div class="validation-message hidden" id="topic-error" role="alert">Tulis topik presentasimu untuk melanjutkan.</div>
-    <div class="topic-suggestions"><button type="button" data-topic="Lingkungan bersih">Lingkungan</button><button type="button" data-topic="Hobi favoritku">Hobi</button><button type="button" data-topic="Teknologi masa depan">Teknologi</button></div>
-    <label class="field-label" for="duration">Durasi latihan</label>
-    <select id="duration" name="duration"><option value="1">1 menit · pemanasan</option><option value="3" selected>3 menit · latihan singkat</option><option value="5">5 menit · latihan fokus</option></select>
-    <label class="field-label" for="notes">Poin Materi <span class="optional">(opsional)</span></label>
-    <textarea id="notes" name="notes" rows="5" maxlength="500" placeholder="Tuliskan ide utama atau poin yang ingin kamu ingat…"></textarea>
-    <label class="record-opt" for="record-video">
-      <input type="checkbox" id="record-video" />
-      <span><b>Rekam video latihan</b><small>Suara ikut terekam. Video hanya tersimpan di perangkatmu, tidak diunggah, dan bisa diunduh setelah sesi selesai.</small></span>
+
+    <label class="field-label" for="topic">
+      Judul / Topik <span class="req">*</span>
     </label>
-    <fieldset class="checklist"><legend class="field-label">Checklist Persiapan</legend>
-      <label><input type="checkbox" checked /> Materi sudah disiapkan</label><label><input type="checkbox" checked /> Poin utama jelas</label><label><input type="checkbox" /> Pastikan pencahayaan cukup</label><label><input type="checkbox" /> Gunakan pakaian yang rapi</label>
+
+    <input
+      id="topic"
+      name="topic"
+      maxlength="80"
+      placeholder="Contoh: Dampak Teknologi AI bagi Generasi Z"
+      aria-describedby="topic-error"
+      aria-invalid="false"
+    />
+
+    <div
+      class="validation-message hidden"
+      id="topic-error"
+      role="alert"
+    >
+      Tulis topik presentasimu untuk melanjutkan.
+    </div>
+
+    <div class="topic-suggestions">
+      <button type="button" data-topic="Lingkungan bersih">
+        Lingkungan
+      </button>
+
+      <button type="button" data-topic="Hobi favoritku">
+        Hobi
+      </button>
+
+      <button type="button" data-topic="Teknologi masa depan">
+        Teknologi
+      </button>
+    </div>
+
+    <label class="field-label" for="duration">
+      Durasi latihan
+    </label>
+
+    <select id="duration" name="duration">
+      <option value="1">1 menit · pemanasan</option>
+      <option value="3" selected>3 menit · latihan singkat</option>
+      <option value="5">5 menit · latihan fokus</option>
+    </select>
+
+    <label class="field-label" for="notes">
+      Poin Materi <span class="optional">(opsional)</span>
+    </label>
+
+    <textarea
+      id="notes"
+      name="notes"
+      rows="5"
+      maxlength="500"
+      placeholder="Tuliskan ide utama atau poin yang ingin kamu ingat…"
+    ></textarea>
+
+    <label class="record-opt" for="record-video">
+
+      <input
+        type="checkbox"
+        id="record-video"
+      />
+
+      <span>
+        <b>Rekam video latihan</b>
+
+        <small>
+          Suara ikut terekam. Video hanya tersimpan di perangkatmu,
+          tidak diunggah, dan bisa diunduh setelah sesi selesai.
+        </small>
+      </span>
+
+    </label>
+
+    <fieldset class="checklist">
+
+      <legend class="field-label">
+        Checklist Persiapan
+      </legend>
+
+      <label>
+        <input type="checkbox" checked />
+        Materi sudah disiapkan
+      </label>
+
+      <label>
+        <input type="checkbox" checked />
+        Poin utama jelas
+      </label>
+
+      <label>
+        <input type="checkbox" />
+        Pastikan pencahayaan cukup
+      </label>
+
+      <label>
+        <input type="checkbox" />
+        Gunakan pakaian yang rapi
+      </label>
+
     </fieldset>
-    <button class="button button-dark full" type="submit">Lanjut ke Studio <span aria-hidden="true">→</span></button>
+
+    <button
+      class="button button-dark full"
+      type="submit"
+    >
+      Lanjut ke Studio <span aria-hidden="true">→</span>
+    </button>
+
   </form>
+
   <aside class="practice-aside hidden"></aside>
+
 </section>
 
-<!-- STUDIO -->
-<section class="page camera-page" id="page-kamera" aria-labelledby="session-topic">
+<!-- STUDIO KAMERA -->
+
+<section
+  class="page camera-page"
+  id="page-kamera"
+  aria-labelledby="session-topic"
+>
+
   <header class="camera-topbar">
-    <button class="camera-back" id="camera-back" aria-label="Kembali ke persiapan">←</button>
-    <div class="camera-title"><h1 id="session-topic" tabindex="-1">Latihan presentasi</h1><span id="timer-status" role="status" aria-live="polite">Siap mulai</span></div>
-    <strong class="camera-clock" id="timer">03:00</strong>
-  </header>
-  <div class="video-stage" id="video-stage">
-    <video id="camera-video" autoplay muted playsinline class="hidden"></video>
-    <canvas id="tracking-canvas" class="tracking-canvas hidden" aria-hidden="true"></canvas>
-    <div class="video-placeholder" id="video-placeholder"><span class="placeholder-camera">◎</span><strong>Kamera siap?</strong><span>Aktifkan kamera untuk melihat pratinjau dan analisis langsung.</span></div>
-    <div class="video-badge" id="analysis-badge"><span></span> KAMERA MATI</div>
-    <div class="face-frame" aria-hidden="true"></div>
-    <div class="rec-badge hidden" id="rec-badge" role="status"><i></i> REC</div>
-    <div class="camera-actions"><button class="button button-light" id="camera-toggle" type="button">Aktifkan kamera</button></div>
-    <div class="live-metrics">
-      <article class="live-metric"><span class="live-label">👁 Kontak Mata</span><strong id="live-gaze">—</strong><div class="live-track"><i id="gaze-bar"></i></div><small id="gaze-state">Menunggu kamera</small></article>
-      <article class="live-metric"><span class="live-label">🧍 Postur Tubuh</span><strong id="live-posture">—</strong><div class="live-track"><i id="posture-bar"></i></div><small id="posture-state">Menunggu kamera</small></article>
-      <article class="live-metric"><span class="live-label">👆 Gestur Tangan</span><strong id="live-gesture">—</strong><div class="live-track"><i id="gesture-bar"></i></div><small id="gesture-state">Menunggu kamera</small></article>
-      <article class="live-metric"><span class="live-label">🙂 Ekspresi</span><strong id="live-expression">—</strong><div class="live-track"><i id="expression-bar"></i></div><small id="expression-state">Menunggu kamera</small></article>
+
+    <button
+      class="camera-back"
+      id="camera-back"
+      aria-label="Kembali ke persiapan"
+    >
+      ←
+    </button>
+
+    <div class="camera-title">
+
+      <h1 id="session-topic" tabindex="-1">
+        Latihan presentasi
+      </h1>
+
+      <span
+        id="timer-status"
+        role="status"
+        aria-live="polite"
+      >
+        Siap mulai
+      </span>
+
     </div>
+
+    <strong class="camera-clock" id="timer">
+      03:00
+    </strong>
+
+  </header>
+
+  <div class="video-stage" id="video-stage">
+
+    <video
+      id="camera-video"
+      autoplay
+      muted
+      playsinline
+      class="hidden"
+    ></video>
+
+    <canvas
+      id="tracking-canvas"
+      class="tracking-canvas hidden"
+      aria-hidden="true"
+    ></canvas>
+
+    <div
+      class="video-placeholder"
+      id="video-placeholder"
+    >
+      <span class="placeholder-camera">◎</span>
+
+      <strong>Kamera siap?</strong>
+
+      <span>
+        Aktifkan kamera untuk melihat pratinjau
+        dan analisis langsung.
+      </span>
+    </div>
+
+    <div
+      class="video-badge"
+      id="analysis-badge"
+    >
+      <span></span> KAMERA MATI
+    </div>
+
+    <div class="face-frame" aria-hidden="true"></div>
+
+    <div
+      class="rec-badge hidden"
+      id="rec-badge"
+      role="status"
+    >
+      <i></i> REC
+    </div>
+
+    <div class="camera-actions">
+
+      <button
+        class="button button-light"
+        id="camera-toggle"
+        type="button"
+      >
+        Aktifkan kamera
+      </button>
+
+    </div>
+
+    <div class="live-metrics">
+
+      <article class="live-metric">
+        <span class="live-label">👁 Kontak Mata</span>
+        <strong id="live-gaze">—</strong>
+        <div class="live-track">
+          <i id="gaze-bar"></i>
+        </div>
+        <small id="gaze-state">Menunggu kamera</small>
+      </article>
+
+      <article class="live-metric">
+        <span class="live-label">🧍 Postur Tubuh</span>
+        <strong id="live-posture">—</strong>
+        <div class="live-track">
+          <i id="posture-bar"></i>
+        </div>
+        <small id="posture-state">Menunggu kamera</small>
+      </article>
+
+      <article class="live-metric">
+        <span class="live-label">👆 Gestur Tangan</span>
+        <strong id="live-gesture">—</strong>
+        <div class="live-track">
+          <i id="gesture-bar"></i>
+        </div>
+        <small id="gesture-state">Menunggu kamera</small>
+      </article>
+
+      <article class="live-metric">
+        <span class="live-label">🙂 Ekspresi</span>
+        <strong id="live-expression">—</strong>
+        <div class="live-track">
+          <i id="expression-bar"></i>
+        </div>
+        <small id="expression-state">Menunggu kamera</small>
+      </article>
+
+    </div>
+
   </div>
+
   <div class="camera-panel">
-    <p class="analysis-line"><span class="analysis-live-dot" id="analysis-live-dot"></span><span id="analysis-status" role="status" aria-live="polite">Aktifkan kamera untuk mulai</span></p>
+
+    <p class="analysis-line">
+
+      <span
+        class="analysis-live-dot"
+        id="analysis-live-dot"
+      ></span>
+
+      <span
+        id="analysis-status"
+        role="status"
+        aria-live="polite"
+      >
+        Aktifkan kamera untuk mulai
+      </span>
+
+    </p>
+
     <section class="teleprompter">
-      <div class="teleprompter-heading"><strong>Catatan bicara</strong><div class="teleprompter-actions"><button id="teleprompter-toggle" type="button" aria-expanded="true">Sembunyikan</button><button id="font-smaller" type="button" aria-label="Kecilkan teks">A−</button><button id="font-larger" type="button" aria-label="Besarkan teks">A+</button></div></div>
-      <div class="teleprompter-content" id="session-notes">Catatan presentasimu muncul di sini.</div>
+
+      <div class="teleprompter-heading">
+
+        <strong>Catatan bicara</strong>
+
+        <div class="teleprompter-actions">
+
+          <button
+            id="teleprompter-toggle"
+            type="button"
+            aria-expanded="true"
+          >
+            Sembunyikan
+          </button>
+
+          <button
+            id="font-smaller"
+            type="button"
+            aria-label="Kecilkan teks"
+          >
+            A−
+          </button>
+
+          <button
+            id="font-larger"
+            type="button"
+            aria-label="Besarkan teks"
+          >
+            A+
+          </button>
+
+        </div>
+
+      </div>
+
+      <div
+        class="teleprompter-content"
+        id="session-notes"
+      >
+        Catatan presentasimu muncul di sini.
+      </div>
+
     </section>
-    <div class="camera-controls"><button class="button button-primary full" id="record-toggle" type="button"><span class="record-dot"></span> Mulai latihan</button><button class="button button-outline full hidden" id="finish-session" type="button">Selesai latihan →</button></div>
+
+    <div class="camera-controls">
+
+      <button
+        class="button button-primary full"
+        id="record-toggle"
+        type="button"
+      >
+        <span class="record-dot"></span>
+        Mulai latihan
+      </button>
+
+      <button
+        class="button button-outline full hidden"
+        id="finish-session"
+        type="button"
+      >
+        Selesai latihan →
+      </button>
+
+    </div>
+
   </div>
+
 </section>
 
 <!-- ANALISIS -->
-<section class="page center-page" id="page-analisis" aria-labelledby="an-title">
-  <h1 id="an-title" tabindex="-1">Menganalisis Presentasimu…</h1>
-  <div class="progress-row"><span></span><b id="an-pct">0%</b></div>
-  <div class="progress"><i id="an-fill"></i></div>
-  <ul class="an-steps" id="an-steps"><li>Memproses video</li><li>Deteksi wajah dan ekspresi</li><li>Analisis postur tubuh</li><li>Analisis gestur tangan</li><li>Menghasilkan hasil evaluasi</li></ul>
-  <p class="note pink">Pastikan wajahmu terlihat jelas di kamera agar hasil analisis lebih akurat.</p>
+
+<section
+  class="page center-page"
+  id="page-analisis"
+  aria-labelledby="an-title"
+>
+
+  <h1 id="an-title" tabindex="-1">
+    Menganalisis Presentasimu…
+  </h1>
+
+  <div class="progress-row">
+    <span></span>
+    <b id="an-pct">0%</b>
+  </div>
+
+  <div class="progress">
+    <i id="an-fill"></i>
+  </div>
+
+  <ul class="an-steps" id="an-steps">
+    <li>Memproses video</li>
+    <li>Deteksi wajah dan ekspresi</li>
+    <li>Analisis postur tubuh</li>
+    <li>Analisis gestur tangan</li>
+    <li>Menghasilkan hasil evaluasi</li>
+  </ul>
+
+  <p class="note pink">
+    Pastikan wajahmu terlihat jelas di kamera
+    agar hasil analisis lebih akurat.
+  </p>
+
 </section>
 
-<!-- HASIL -->
-<section class="page" id="page-laporan" aria-labelledby="report-title">
-  <h1 id="report-title" tabindex="-1">Hasil Evaluasi</h1>
-  <div class="report-banner" id="report-banner"><div><strong id="report-status-title">Belum ada analisis kamera</strong><span id="report-status-copy">Mulai latihan dengan kamera untuk melihat metrik terukur.</span></div><span class="demo-tag" id="report-status-tag">PRIVAT</span></div>
+<!-- HASIL EVALUASI -->
+
+<section
+  class="page"
+  id="page-laporan"
+  aria-labelledby="report-title"
+>
+
+  <h1 id="report-title" tabindex="-1">
+    Hasil Evaluasi
+  </h1>
+
+  <div class="report-banner" id="report-banner">
+
+    <div>
+
+      <strong id="report-status-title">
+        Belum ada analisis kamera
+      </strong>
+
+      <span id="report-status-copy">
+        Mulai latihan dengan kamera untuk melihat metrik terukur.
+      </span>
+
+    </div>
+
+    <span class="demo-tag" id="report-status-tag">
+      PRIVAT
+    </span>
+
+  </div>
+
   <div class="report-summary">
-    <div class="ring" id="report-ring"><strong id="report-score">—</strong></div>
-    <div class="report-summary-copy"><b>Skor Keseluruhan</b><span class="score-caption" id="report-score-caption">Belum ada sesi</span><h2 id="report-topic">Belum ada latihan</h2><p id="report-date">Mulai latihan pertamamu</p><div class="score-track"><i id="report-progress"></i></div><span class="score-caption" id="report-summary-caption">Skor muncul setelah analisis kamera.</span></div>
+
+    <div class="ring" id="report-ring">
+      <strong id="report-score">—</strong>
+    </div>
+
+    <div class="report-summary-copy">
+
+      <b>Skor Keseluruhan</b>
+
+      <span
+        class="score-caption"
+        id="report-score-caption"
+      >
+        Belum ada sesi
+      </span>
+
+      <h2 id="report-topic">
+        Belum ada latihan
+      </h2>
+
+      <p id="report-date">
+        Mulai latihan pertamamu
+      </p>
+
+      <div class="score-track">
+        <i id="report-progress"></i>
+      </div>
+
+      <span
+        class="score-caption"
+        id="report-summary-caption"
+      >
+        Skor muncul setelah analisis kamera.
+      </span>
+
+    </div>
+
   </div>
+
   <div class="skills-grid">
-    <button class="skill-card" type="button" data-feature="gaze"><span class="skill-name">👁 Kontak Mata</span><strong id="report-gaze">—</strong><span class="skill-track"><i id="report-gaze-bar" class="b-gaze"></i></span></button>
-    <button class="skill-card" type="button" data-feature="expression"><span class="skill-name">🙂 Ekspresi Wajah</span><strong id="report-expression">—</strong><span class="skill-track"><i id="report-expression-bar" class="b-expr"></i></span></button>
-    <button class="skill-card" type="button" data-feature="posture"><span class="skill-name">🧍 Postur Tubuh</span><strong id="report-posture">—</strong><span class="skill-track"><i id="report-posture-bar" class="b-post"></i></span></button>
-    <button class="skill-card" type="button" data-feature="gesture"><span class="skill-name">👆 Gestur Tangan</span><strong id="report-gesture">—</strong><span class="skill-track"><i id="report-gesture-bar" class="b-gest"></i></span></button>
+
+    <button
+      class="skill-card"
+      type="button"
+      data-feature="gaze"
+    >
+      <span class="skill-name">👁 Kontak Mata</span>
+      <strong id="report-gaze">—</strong>
+      <span class="skill-track">
+        <i id="report-gaze-bar" class="b-gaze"></i>
+      </span>
+    </button>
+
+    <button
+      class="skill-card"
+      type="button"
+      data-feature="expression"
+    >
+      <span class="skill-name">🙂 Ekspresi Wajah</span>
+      <strong id="report-expression">—</strong>
+      <span class="skill-track">
+        <i id="report-expression-bar" class="b-expr"></i>
+      </span>
+    </button>
+
+    <button
+      class="skill-card"
+      type="button"
+      data-feature="posture"
+    >
+      <span class="skill-name">🧍 Postur Tubuh</span>
+      <strong id="report-posture">—</strong>
+      <span class="skill-track">
+        <i id="report-posture-bar" class="b-post"></i>
+      </span>
+    </button>
+
+    <button
+      class="skill-card"
+      type="button"
+      data-feature="gesture"
+    >
+      <span class="skill-name">👆 Gestur Tangan</span>
+      <strong id="report-gesture">—</strong>
+      <span class="skill-track">
+        <i id="report-gesture-bar" class="b-gest"></i>
+      </span>
+    </button>
+
   </div>
-  <section class="panel recording-card hidden" id="recording-card" aria-labelledby="rec-title">
+
+  <!-- VIDEO HASIL LATIHAN -->
+
+  <section
+    class="panel recording-card hidden"
+    id="recording-card"
+    aria-labelledby="rec-title"
+  >
+
     <b id="rec-title">Video Latihan</b>
-    <video id="rec-player" controls playsinline preload="metadata"></video>
+
+    <video
+      id="rec-player"
+      controls
+      playsinline
+      preload="metadata"
+    ></video>
+
     <p class="muted" id="rec-note"></p>
-    <button class="button button-dark full" id="rec-download" type="button">Unduh video ⬇</button>
+
+    <button
+      class="button button-dark full"
+      id="rec-download"
+      type="button"
+    >
+      Unduh video ⬇
+    </button>
+
   </section>
-  <section class="panel feedback-panel"><b>Saran Perbaikan</b><h2 id="feedback-title">Siap untuk latihan pertama?</h2><p id="feedback-copy">Metrik kamera adalah panduan sederhana, bukan penilaian kemampuan atau emosi.</p></section>
-  <div class="two-btn"><button class="button button-outline" data-page="latihan" type="button">Latihan Ulang</button><button class="button button-dark" id="export-sessions" type="button" aria-expanded="false" aria-controls="export-menu">Simpan Hasil ⬇</button></div>
-  <div class="export-menu hidden" id="export-menu">
-    <button class="button button-outline" type="button" data-export="json">Data (JSON)</button>
-    <button class="button button-outline" type="button" data-export="csv">Tabel (CSV)</button>
-    <button class="button button-outline" type="button" data-export="pdf">Dokumen (PDF)</button>
+
+  <!-- SARAN PERBAIKAN -->
+
+  <section class="panel feedback-panel">
+
+    <b>Saran Perbaikan</b>
+
+    <h2 id="feedback-title">
+      Siap untuk latihan pertama?
+    </h2>
+
+    <p id="feedback-copy">
+      Metrik kamera adalah panduan sederhana,
+      bukan penilaian kemampuan atau emosi.
+    </p>
+
+  </section>
+
+  <!-- TOMBOL EKSPOR -->
+
+  <div class="two-btn">
+
+    <button
+      class="button button-outline"
+      data-page="latihan"
+      type="button"
+    >
+      Latihan Ulang
+    </button>
+
+    <button
+      class="button button-dark"
+      id="export-sessions"
+      type="button"
+      aria-expanded="false"
+      aria-controls="export-menu"
+    >
+      Simpan Hasil ⬇
+    </button>
+
   </div>
+
+  <div class="export-menu hidden" id="export-menu">
+
+    <button
+      class="button button-outline"
+      type="button"
+      data-export="json"
+    >
+      Data (JSON)
+    </button>
+
+    <button
+      class="button button-outline"
+      type="button"
+      data-export="csv"
+    >
+      Tabel (CSV)
+    </button>
+
+    <button
+      class="button button-outline"
+      type="button"
+      data-export="pdf"
+    >
+      Dokumen (PDF)
+    </button>
+
+  </div>
+
 </section>
+
 </main>
 </div>
 
-<dialog class="feature-dialog" id="feature-dialog" aria-labelledby="feature-dialog-title">
-  <button class="dialog-close" id="feature-dialog-close" type="button" aria-label="Tutup">×</button>
-  <img class="dialog-art" id="feature-dialog-art" src="./assets/feature-eye.svg" alt="" />
-  <span class="feature-card-label" id="feature-dialog-kicker"></span>
-  <h2 id="feature-dialog-title"></h2><p id="feature-dialog-copy"></p>
-  <button class="button button-primary dialog-cta" id="feature-dialog-cta" type="button">Coba saat latihan →</button>
+<!-- DIALOG FITUR -->
+
+<dialog
+  class="feature-dialog"
+  id="feature-dialog"
+  aria-labelledby="feature-dialog-title"
+>
+
+  <button
+    class="dialog-close"
+    id="feature-dialog-close"
+    type="button"
+    aria-label="Tutup"
+  >
+    ×
+  </button>
+
+  <img
+    class="dialog-art"
+    id="feature-dialog-art"
+    src="./assets/feature-eye.svg"
+    alt=""
+  />
+
+  <span
+    class="feature-card-label"
+    id="feature-dialog-kicker"
+  ></span>
+
+  <h2 id="feature-dialog-title"></h2>
+
+  <p id="feature-dialog-copy"></p>
+
+  <button
+    class="button button-primary dialog-cta"
+    id="feature-dialog-cta"
+    type="button"
+  >
+    Coba saat latihan →
+  </button>
+
 </dialog>
-<dialog class="feature-dialog abandon-dialog" id="abandon-dialog" aria-labelledby="abandon-title" aria-describedby="abandon-copy">
-  <span class="feature-card-label">SESI AKTIF</span><h2 id="abandon-title">Latihan belum selesai</h2>
-  <p id="abandon-copy">Jika kembali sekarang, waktu dan hasil latihan ini tidak akan tersimpan.</p>
-  <div class="confirmation-actions"><button class="button button-outline" id="keep-session" type="button">Lanjut latihan</button><button class="button button-primary" id="discard-session" type="button">Akhiri tanpa menyimpan</button></div>
+
+<!-- DIALOG PEMBATALAN LATIHAN -->
+
+<dialog
+  class="feature-dialog abandon-dialog"
+  id="abandon-dialog"
+  aria-labelledby="abandon-title"
+  aria-describedby="abandon-copy"
+>
+
+  <span class="feature-card-label">
+    SESI AKTIF
+  </span>
+
+  <h2 id="abandon-title">
+    Latihan belum selesai
+  </h2>
+
+  <p id="abandon-copy">
+    Jika kembali sekarang, waktu dan hasil latihan ini tidak akan tersimpan.
+  </p>
+
+  <div class="confirmation-actions">
+
+    <button
+      class="button button-outline"
+      id="keep-session"
+      type="button"
+    >
+      Lanjut latihan
+    </button>
+
+    <button
+      class="button button-primary"
+      id="discard-session"
+      type="button"
+    >
+      Akhiri tanpa menyimpan
+    </button>
+
+  </div>
+
 </dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./app.js?v=7"></script>
+
+<!-- NOTIFIKASI -->
+
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  aria-live="polite"
+></div>
+
+<!-- LIBRARY PDF -->
+
+<script src="./jspdf.umd.min.js"></script>
+
+<!-- JAVASCRIPT UTAMA -->
+
+<script src="./app.js?v=8"></script>
+
 </body>
 </html>

@@ -16,3 +16,5 @@ node_modules
 .DS_Store
 *.mp4
 *.webm
+!jspdf.umd.min.js
+!index.html
