@@ -13,25 +13,25 @@ const FEATURE_INFO = {
   gaze: {
     title: "Kontak mata",
     kicker: "01 · FOKUS",
-    image: "/assets/feature-eye.svg",
+    image: "./assets/feature-eye.svg",
     description: "Kamera memperkirakan seberapa sering pandanganmu mengarah ke lensa. Gunakan sebagai panduan ringan, bukan penilaian.",
   },
   posture: {
     title: "Bahasa tubuh",
     kicker: "02 · POSTUR",
-    image: "/assets/feature-posture.svg",
+    image: "./assets/feature-posture.svg",
     description: "Analisis posisi bahu dan badan membantu kamu menemukan postur yang terasa tegap dan nyaman.",
   },
   gesture: {
     title: "Gestur tangan",
     kicker: "03 · GERAK",
-    image: "/assets/feature-gesture.svg",
+    image: "./assets/feature-gesture.svg",
     description: "Lihat kapan tanganmu bergerak, lalu gunakan gestur alami untuk memberi penekanan pada ide.",
   },
   expression: {
     title: "Ekspresi wajah",
     kicker: "04 · EKSPRESI",
-    image: "/assets/feature-expression.svg",
+    image: "./assets/feature-expression.svg",
     description: "Indikator senyum memberi gambaran sederhana tentang ekspresi. Wajah netral juga wajar saat presentasi.",
   },
 };
