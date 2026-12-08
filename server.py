@@ -180,6 +180,16 @@ def javascript() -> FileResponse:
     )
 
 
+@app.get("/jspdf.umd.min.js")
+def jspdf_library() -> FileResponse:
+    return FileResponse(
+        ROOT / "jspdf.umd.min.js",
+        media_type="text/javascript",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     available = sorted(_landmarkers)
